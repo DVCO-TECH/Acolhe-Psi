@@ -1,4 +1,4 @@
-# 🌿 AcolhePsi — Gestão Humanizada para Clínicas de Psicologia
+#  AcolhePsi — Gestão Humanizada para Clínicas de Psicologia
 
 > **Menos burocracia na rotina, mais tempo para o que realmente importa: o cuidado com o paciente.**
 
@@ -6,7 +6,7 @@ O **AcolhePsi** é uma plataforma web (com suporte a PWA) desenvolvida para cent
 
 ---
 
-## ✨ Principais Funcionalidades
+##  Principais Funcionalidades
 
 - 📅 **Agenda Inteligente:** Controle de sessões individuais ou recorrentes, status de atendimento (confirmado, realizado, remarcado, falta) e visão clara por profissional.
 - 👥 **Gestão de Pacientes:** Cadastro completo com histórico de atendimentos, contatos de emergência e informações essenciais centralizadas.
@@ -17,7 +17,7 @@ O **AcolhePsi** é uma plataforma web (com suporte a PWA) desenvolvida para cent
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+##  Tecnologias Utilizadas
 
 ![HTML5](https://img.shields.io/badge/-HTML5-0B1F3A?style=flat-square&logo=html5&logoColor=22D3EE)
 ![CSS3](https://img.shields.io/badge/-CSS3-0B1F3A?style=flat-square&logo=css3&logoColor=22D3EE)
@@ -25,7 +25,6 @@ O **AcolhePsi** é uma plataforma web (com suporte a PWA) desenvolvida para cent
 ![React](https://img.shields.io/badge/-React-0B1F3A?style=flat-square&logo=react&logoColor=22D3EE)
 ![Supabase](https://img.shields.io/badge/-Supabase-0B1F3A?style=flat-square&logo=supabase&logoColor=22D3EE)
 
-*(Ajuste ou remova alguma badge acima caso o projeto utilize outra stack, como Python ou SQL.)*
 
 ---
 
@@ -34,3 +33,4 @@ O **AcolhePsi** é uma plataforma web (com suporte a PWA) desenvolvida para cent
 1. **Clone o repositório:**
    ```bash
    git clone [https://github.com/seu-usuario/acolhepsi.git](https://github.com/seu-usuario/acolhepsi.git)
+*Em contrução*

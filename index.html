@@ -11,7 +11,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <style>
+    /* ==========================================================================
+       SISTEMA DE CORES — REGRA 60 / 30 / 10
+       - 60% Branco / Cinza neutro (#F4F5F7, #FFFFFF, #E2E8F0)
+       - 30% Roxo Ameixa (#3B0764, #4C1D95, #5B21B6)
+       - 10% Verde Esmeralda (#10B981, #059669)
+       ========================================================================== */
     :root {
+      /* 60% Base neutra */
       --bg-canvas: #F4F5F7;
       --surface-card: #FFFFFF;
       --surface-subtle: #F8FAFC;
@@ -19,17 +26,20 @@
       --text-primary: #1E293B;
       --text-secondary: #64748B;
 
+      /* 30% Roxo Ameixa */
       --plum-900: #3B0764;
       --plum-800: #4C1D95;
       --plum-700: #5B21B6;
       --plum-100: #EDE9FE;
       --plum-50: #F5F3FF;
 
+      /* 10% Verde Esmeralda */
       --emerald-600: #059669;
       --emerald-500: #10B981;
       --emerald-100: #D1FAE5;
       --emerald-50: #ECFDF5;
 
+      /* Sombras e Raios */
       --shadow-card: 0 20px 45px -12px rgba(59, 7, 100, 0.14), 0 4px 16px -4px rgba(15, 23, 42, 0.06);
       --radius-card: 24px;
       --radius-btn: 12px;
@@ -51,6 +61,7 @@
       overflow-x: hidden;
     }
 
+    /* Cabeçalho Superior em Roxo Ameixa (30% da identidade visual) */
     .plum-backdrop {
       position: relative;
       width: 100%;
@@ -63,6 +74,7 @@
       overflow: hidden;
     }
 
+    /* Formas orgânicas sutis no fundo roxo */
     .plum-backdrop::before,
     .plum-backdrop::after {
       content: '';
@@ -87,6 +99,9 @@
       background: radial-gradient(circle, rgba(16, 185, 129, 0.16) 0%, transparent 70%);
     }
 
+    /* ==========================================================================
+       ARTE DO CABEÇALHO (Conectada ao arquivo login.jpeg do repositório)
+       ========================================================================== */
     .brand-artwork-slot {
       position: relative;
       z-index: 2;
@@ -149,6 +164,7 @@
       box-shadow: 0 0 10px var(--emerald-500);
     }
 
+    /* Container Principal com Cartão Deslocado para Baixo */
     .page-wrapper {
       width: 100%;
       max-width: 440px;
@@ -161,6 +177,7 @@
       min-height: calc(100vh - 240px);
     }
 
+    /* Cartão de Autenticação (Base Branca — 60%) */
     .login-card {
       background: var(--surface-card);
       border-radius: var(--radius-card);
@@ -189,6 +206,7 @@
       line-height: 1.5;
     }
 
+    /* Selo Persistente de Último Acesso (Detalhe Verde Esmeralda — 10%) */
     .last-access-badge {
       display: none;
       align-items: center;
@@ -247,6 +265,7 @@
       background: rgba(16, 185, 129, 0.14);
     }
 
+    /* Grupo de Botões OAuth Principais (Google & Outlook) */
     .oauth-stack {
       display: flex;
       flex-direction: column;
@@ -315,6 +334,7 @@
       border-radius: 999px;
     }
 
+    /* Divisor */
     .divider {
       display: flex;
       align-items: center;
@@ -332,6 +352,7 @@
       background: var(--border-neutral);
     }
 
+    /* Botão Discreto Expansível para E-mail */
     .btn-email-toggle {
       width: 100%;
       min-height: 44px;
@@ -366,6 +387,7 @@
       transform: rotate(180deg);
     }
 
+    /* Área Expansível do Formulário de E-mail (Grid Transition Suave) */
     .email-drawer {
       display: grid;
       grid-template-rows: 0fr;
@@ -424,6 +446,7 @@
       border-color: var(--plum-700);
     }
 
+    /* Botão de Submissão em Roxo Ameixa */
     .btn-submit-email {
       width: 100%;
       min-height: 48px;
@@ -453,6 +476,7 @@
       transform: translateY(0);
     }
 
+    /* Spinner de carregamento */
     .spinner {
       width: 18px;
       height: 18px;
@@ -467,6 +491,7 @@
       border-top-color: var(--plum-700);
     }
 
+    /* Rodapé Discreto com Termos e Política */
     .legal-footer {
       margin-top: auto;
       padding-top: 24px;
@@ -498,6 +523,7 @@
       border-bottom-color: var(--emerald-600);
     }
 
+    /* Sistema de Toast Acessível */
     .toast-container {
       position: fixed;
       bottom: max(20px, env(safe-area-inset-bottom));
@@ -541,6 +567,7 @@
       flex-shrink: 0;
     }
 
+    /* Modal leve para Política e Termos no protótipo */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -581,6 +608,422 @@
       margin-bottom: 18px;
     }
 
+    /* Keyframes */
     @keyframes cardSlideUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to { opacity:
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(-12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Responsividade Mobile */
+    @media (max-width: 480px) {
+      .plum-backdrop {
+        min-height: 290px;
+        padding-bottom: 100px;
+      }
+
+      .artwork-frame {
+        width: 84px;
+        height: 84px;
+        border-radius: 22px;
+      }
+
+      .page-wrapper {
+        margin-top: -78px;
+      }
+
+      .login-card {
+        padding: 26px 20px;
+        border-radius: 20px;
+      }
+
+      .card-header h1 {
+        font-size: 1.35rem;
+      }
+
+      .last-used-tag {
+        display: none;
+      }
+    }
+
+    /* Respeito a usuários com sensibilidade a movimento */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Faixa Superior Roxo Ameixa (30%) -->
+  <header class="plum-backdrop">
+    <!-- Arte conectada ao arquivo login.jpeg enviado no repositório -->
+    <div class="brand-artwork-slot">
+      <div class="artwork-frame" id="brand-art-slot" aria-label="Identidade visual AcolhePsi">
+        <img
+          src="login.jpeg"
+          alt="Ilustração AcolhePsi"
+          class="custom-art"
+          onerror="this.style.display='none'"
+        />
+      </div>
+      <div class="brand-title">
+        <span>AcolhePsi</span>
+        <span class="brand-dot" aria-hidden="true"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Cartão Deslocado para Baixo (Sobreposição) -->
+  <main class="page-wrapper">
+    <section class="login-card" aria-labelledby="login-heading">
+      <div class="card-header">
+        <h1 id="login-heading">Acessar painel clínico</h1>
+        <p>Entre com sua conta institucional para gerenciar agendas e prontuários.</p>
+      </div>
+
+      <!-- Selo Persistente de Último Acesso (via localStorage) -->
+      <div class="last-access-badge" id="last-access-badge" role="status" aria-live="polite">
+        <div class="badge-left">
+          <span class="badge-pulse" aria-hidden="true"></span>
+          <span class="badge-text" id="last-access-text">Último acesso: Google</span>
+        </div>
+        <button type="button" class="badge-clear" id="clear-access-btn" aria-label="Limpar registro de último acesso">
+          Limpar
+        </button>
+      </div>
+
+      <!-- Botões Principais: Google e Outlook -->
+      <div class="oauth-stack">
+        <button type="button" class="btn-oauth" id="btn-google" data-provider="Google">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+            <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.24 0-5.99-2.19-6.97-5.13H1.02v3.14C3.05 21.2 7.24 24 12 24Z"/>
+            <path fill="#FBBC05" d="M5.03 14.04c-.25-.74-.39-1.54-.39-2.36 0-.82.14-1.62.39-2.36V6.18H1.02C.37 7.47 0 8.93 0 10.48s.37 3.01 1.02 4.3l4.01-3.14Z"/>
+            <path fill="#EA4335" d="M12 4.75c1.79 0 3.41.62 4.68 1.82l3.51-3.51C18.07 1.19 15.3 0 12 0 7.24 0 3.05 2.8 1.02 6.82l4.01 3.14c.98-2.94 3.73-5.21 6.97-5.21Z"/>
+          </svg>
+          <span>Continuar com Google</span>
+          <span class="last-used-tag" id="tag-Google" hidden>Recente</span>
+        </button>
+
+        <button type="button" class="btn-oauth" id="btn-outlook" data-provider="Outlook">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#0078D4" d="M22 6.5v11c0 1.1-.9 2-2 2h-9v-15h9c1.1 0 2 .9 2 2Z"/>
+            <path fill="#28A8EA" d="M22 6.5 16.5 11 11 6.5h11Z"/>
+            <rect x="2" y="5" width="11" height="14" rx="2" fill="#0364B8"/>
+            <path fill="#FFFFFF" d="M7.5 8.7c-1.85 0-3.2 1.4-3.2 3.3s1.35 3.3 3.2 3.3 3.2-1.4 3.2-3.3-1.35-3.3-3.2-3.3Zm0 5.25c-1.02 0-1.72-.82-1.72-1.95s.7-1.95 1.72-1.95 1.72.82 1.72 1.95-.7 1.95-1.72 1.95Z"/>
+          </svg>
+          <span>Continuar com Outlook</span>
+          <span class="last-used-tag" id="tag-Outlook" hidden>Recente</span>
+        </button>
+      </div>
+
+      <div class="divider" aria-hidden="true">ou</div>
+
+      <!-- Botão Discreto Expansível para E-mail -->
+      <button
+        type="button"
+        class="btn-email-toggle"
+        id="toggle-email-btn"
+        aria-expanded="false"
+        aria-controls="email-drawer"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="2"/>
+          <path d="m3 7 9 6 9-6"/>
+        </svg>
+        <span>Entrar com e-mail e senha</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="m6 9 6 6 6-6"/>
+        </svg>
+      </button>
+
+      <!-- Formulário Expansível -->
+      <div class="email-drawer" id="email-drawer" aria-hidden="true">
+        <div class="email-drawer-inner">
+          <form class="email-form" id="email-form" novalidate>
+            <div class="field-group">
+              <label for="input-email">E-mail profissional</label>
+              <input
+                type="email"
+                id="input-email"
+                class="input-field"
+                placeholder="nome@clinica.com.br"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="field-group">
+              <label for="input-password">Senha</label>
+              <input
+                type="password"
+                id="input-password"
+                class="input-field"
+                placeholder="••••••••"
+                autocomplete="current-password"
+                minlength="6"
+                required
+              />
+            </div>
+
+            <button type="submit" class="btn-submit-email" id="btn-submit-email">
+              <span>Entrar com e-mail</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rodapé com Política de Privacidade e Termos de Uso -->
+    <footer class="legal-footer">
+      <p>Ambiente protegido conforme diretrizes da LGPD e sigilo profissional.</p>
+      <nav class="footer-links" aria-label="Documentos legais">
+        <a href="#privacidade" data-legal="privacidade">Política de Privacidade</a>
+        <span aria-hidden="true">•</span>
+        <a href="#termos" data-legal="termos">Termos de Uso</a>
+      </nav>
+    </footer>
+  </main>
+
+  <!-- Toast de Feedback (ARIA Live) -->
+  <div class="toast-container" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <div class="toast-icon" aria-hidden="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+        <path d="m5 12 5 5L20 7"/>
+      </svg>
+    </div>
+    <div id="toast-message">Autenticação simulada com sucesso.</div>
+  </div>
+
+  <!-- Modal Informativo para Política e Termos -->
+  <div class="modal-backdrop" id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <h2 id="modal-title">Documento Legal</h2>
+      <p id="modal-body"></p>
+      <button type="button" class="btn-submit-email" id="close-modal-btn">Entendi</button>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       INTEGRAÇÃO FUTURA COM SUPABASE AUTH (GUIA RÁPIDO)
+       1. Importe o cliente oficial:
+          import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+       2. Inicialize com as chaves do seu projeto:
+          const supabase = createClient('https://SEU-PROJETO.supabase.co', 'SUA-ANON-KEY')
+       3. Nos botões OAuth (Google / Outlook), substitua simulateLogin() por:
+          await supabase.auth.signInWithOAuth({
+            provider: provider === 'Google' ? 'google' : 'azure',
+            options: { redirectTo: window.location.origin + '/dashboard.html' }
+          })
+       4. No formulário de e-mail, substitua simulateLogin() por:
+          const { data, error } = await supabase.auth.signInWithPassword({ email, password })
+       ========================================================================== */
+
+    const STORAGE_KEY = 'acolhepsi_last_auth_v1';
+
+    const lastAccessBadge = document.getElementById('last-access-badge');
+    const lastAccessText = document.getElementById('last-access-text');
+    const clearAccessBtn = document.getElementById('clear-access-btn');
+    const toggleEmailBtn = document.getElementById('toggle-email-btn');
+    const emailDrawer = document.getElementById('email-drawer');
+    const emailForm = document.getElementById('email-form');
+    const inputEmail = document.getElementById('input-email');
+    const inputPassword = document.getElementById('input-password');
+    const toastEl = document.getElementById('toast');
+    const toastMsgEl = document.getElementById('toast-message');
+
+    let toastTimer = null;
+
+    function showToast(message) {
+      toastMsgEl.textContent = message;
+      toastEl.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('is-visible');
+      }, 3800);
+    }
+
+    function formatTimestamp(isoString) {
+      try {
+        const date = new Date(isoString);
+        return date.toLocaleDateString('pt-BR', {
+          day: '2-digit',
+          month: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      } catch {
+        return '';
+      }
+    }
+
+    function renderLastAccess() {
+      document.querySelectorAll('.last-used-tag').forEach(tag => (tag.hidden = true));
+
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        lastAccessBadge.classList.remove('is-visible');
+        return;
+      }
+
+      try {
+        const data = JSON.parse(raw);
+        const when = data.timestamp ? ` • ${formatTimestamp(data.timestamp)}` : '';
+        const detail = data.email ? ` (${data.email})` : '';
+        lastAccessText.textContent = `Último acesso: ${data.provider}${detail}${when}`;
+        lastAccessBadge.classList.add('is-visible');
+
+        const matchingTag = document.getElementById(`tag-${data.provider}`);
+        if (matchingTag) matchingTag.hidden = false;
+
+        if (data.email && !inputEmail.value) {
+          inputEmail.value = data.email;
+        }
+      } catch {
+        localStorage.removeItem(STORAGE_KEY);
+      }
+    }
+
+    function saveLastAccess(provider, email = '') {
+      const payload = {
+        provider,
+        email,
+        timestamp: new Date().toISOString()
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      renderLastAccess();
+    }
+
+  function simulateLogin(buttonEl, provider, email = '') {
+      const originalHTML = buttonEl.innerHTML;
+      buttonEl.disabled = true;
+      buttonEl.innerHTML = `<span class="spinner" aria-hidden="true"></span><span>Conectando...</span>`;
+
+      setTimeout(() => {
+        saveLastAccess(provider, email);
+        window.location.href = 'dashboard.html';
+      }, 650);
+    }
+
+    document.querySelectorAll('.btn-oauth').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const provider = btn.dataset.provider;
+        simulateLogin(btn, provider);
+      });
+    });
+
+    toggleEmailBtn.addEventListener('click', () => {
+      const isExpanded = toggleEmailBtn.getAttribute('aria-expanded') === 'true';
+      const nextState = !isExpanded;
+
+      toggleEmailBtn.setAttribute('aria-expanded', String(nextState));
+      emailDrawer.setAttribute('aria-hidden', String(!nextState));
+      emailDrawer.classList.toggle('is-open', nextState);
+
+      if (nextState) {
+        setTimeout(() => inputEmail.focus(), 220);
+      }
+    });
+
+    emailForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const email = inputEmail.value.trim();
+      const password = inputPassword.value;
+
+      if (!email || !email.includes('@')) {
+        showToast('Informe um endereço de e-mail válido.');
+        inputEmail.focus();
+        return;
+      }
+
+      if (password.length < 6) {
+        showToast('A senha deve ter pelo menos 6 caracteres.');
+        inputPassword.focus();
+        return;
+      }
+
+      const submitBtn = document.getElementById('btn-submit-email');
+      simulateLogin(submitBtn, 'E-mail', email);
+    });
+
+    clearAccessBtn.addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      renderLastAccess();
+      showToast('Histórico de último acesso removido deste navegador.');
+    });
+
+    const legalModal = document.getElementById('legal-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+
+    const legalTexts = {
+      privacidade: {
+        title: 'Política de Privacidade',
+        body: 'Os dados clínicos e registros de sessão são criptografados e acessíveis exclusivamente pelos profissionais autorizados da clínica, em conformidade com a Lei Geral de Proteção de Dados (LGPD) e o Código de Ética Profissional do Psicólogo.'
+      },
+      termos: {
+        title: 'Termos de Uso',
+        body: 'O acesso à plataforma é individual e intransferível. O usuário compromete-se a manter suas credenciais seguras e utilizar o ambiente exclusivamente para fins de gestão clínica e atendimento.'
+      }
+    };
+
+    document.querySelectorAll('[data-legal]').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const key = link.dataset.legal;
+        modalTitle.textContent = legalTexts[key].title;
+        modalBody.textContent = legalTexts[key].body;
+        legalModal.classList.add('is-open');
+        closeModalBtn.focus();
+      });
+    });
+
+    function closeLegalModal() {
+      legalModal.classList.remove('is-open');
+    }
+
+    closeModalBtn.addEventListener('click', closeLegalModal);
+    legalModal.addEventListener('click', e => {
+      if (e.target === legalModal) closeLegalModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && legalModal.classList.contains('is-open')) {
+        closeLegalModal();
+      }
+    });
+
+    renderLastAccess();
+  </script>
+</body>
+</html>

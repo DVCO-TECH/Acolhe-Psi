@@ -924,18 +924,15 @@
       renderLastAccess();
     }
 
-    function simulateLogin(buttonEl, provider, email = '') {
+  function simulateLogin(buttonEl, provider, email = '') {
       const originalHTML = buttonEl.innerHTML;
       buttonEl.disabled = true;
       buttonEl.innerHTML = `<span class="spinner" aria-hidden="true"></span><span>Conectando...</span>`;
 
       setTimeout(() => {
         saveLastAccess(provider, email);
-        buttonEl.disabled = false;
-        buttonEl.innerHTML = originalHTML;
-        renderLastAccess();
-        showToast(`Protótipo: acesso via ${provider} registrado com sucesso.`);
-      }, 750);
+        window.location.href = 'dashboard.html';
+      }, 650);
     }
 
     document.querySelectorAll('.btn-oauth').forEach(btn => {

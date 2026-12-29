@@ -924,8 +924,7 @@
       renderLastAccess();
     }
 
-  function simulateLogin(buttonEl, provider, email = '') {
-      const originalHTML = buttonEl.innerHTML;
+    function simulateLogin(buttonEl, provider, email = '') {
       buttonEl.disabled = true;
       buttonEl.innerHTML = `<span class="spinner" aria-hidden="true"></span><span>Conectando...</span>`;
 
